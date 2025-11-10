@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,700;1,700&display=swap');
+/* ## Colors
+
+### Primary
+
+- Green 500: hsl(158, 36%, 37%)
+- Green 700: hsl(158, 42%, 18%)
+
+### Neutral
+
+- Black: hsl(212, 21%, 14%)
+- Grey: hsl(228, 12%, 48%)
+- Cream: hsl(30, 38%, 92%)
+- White: hsl(0, 0%, 100%) 
+
+font-family: "Montserrat", sans-serif;
+font-family: "Fraunces", serif;*/
+:root{
+    --green: hsl(158, 36%, 37%);
+    --dark-green: hsl(158, 42%, 18%);
+    --black: hsl(212, 21%, 14%);
+    --grey: hsl(228, 12%, 48%);
+    --cream: hsl(30, 38%, 92%);
+    --white: hsl(0, 0%, 100%);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "Montserrat", sans-serif;
+    background-color: var(--cream);
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+}
+
+#product {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    max-width: 600px;
+    margin: 1rem;
+}
+
+img{
+    display: block;
+    max-width: 100%;
+}
+
+#product img{
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+#product .product-content{
+    background-color: var(--white);
+    padding: 2rem;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+#product .product-content .category{
+    color: var(--grey);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+#product .product-content h1{
+    font-family: "Fraunces", serif;
+    font-size: 32px;
+    margin: 20px 0;
+    line-height: 1;
+    color: var(--black);
+}
+
+#product .product-content p{
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.6;
+}
+#product .product-content .price{
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+#product .product-content .price .discount-price{
+    font-family: "Fraunces", serif;
+    color: var(--green);
+    font-size: 30px;
+    margin-right: 20px;
+
+}
+
+#product .product-content .cart{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--dark-green);
+    color: var(--white);
+    width: 100%;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+ }
+
+#product .product-content .cart::before{
+    content: '';
+    background: url('images/icon-cart.svg');
+    width: 15px;
+    height: 16px;
+    margin-right: 10px;
+}
+@media (max-width:700px) {
+    #product{
+        grid-template-columns: 1fr;
+
+    }
+    #product img{
+        border-top-right-radius: 10px;
+        border-bottom-left-radius: 0;
+    }
+    #product .product-content{
+        border-bottom-left-radius: 10px;
+
+    }
+}
